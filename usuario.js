@@ -1,8 +1,8 @@
 class Usuario {
-    constructor(nombre,email,rol){
+    constructor(nombre,email,rol = "cliente"){
         this.nombre = nombre;
         this.email = email;
-        this.rol = "cliente";
+        this.rol = rol;
         this.activo = true;
     }
 
@@ -12,7 +12,7 @@ class Usuario {
 
     desactivar(){
         this.activo = false;
-        return `El usuario ${this.name} ha sido desactivado.`
+        return `El usuario ${this.nombre} ha sido desactivado.`
 
     }
 
@@ -22,19 +22,11 @@ class Usuario {
     }
 }
 
-const usuario1 = new Usuario("Ana", "ana@mail.com");
-const usuario2 = new Usuario("Carlos", "carlos@mail.com", "admin");
-
-console.log(usuario1.saludo());
-console.log(usuario1.resumen());
-
-console.log(usuario2.saludo());
-console.log(usuario2.resumen());
 
 class UsuarioVIP extends Usuario{
     constructor(nombre,email,membresia){
-        super(nombre,email,"VIP")
-        this.membresia = membresia
+        super(nombre, email, "cliente VIP");
+        this.membresia = membresia;
     }
 
     saludo(){
@@ -46,11 +38,4 @@ class UsuarioVIP extends Usuario{
     }
 
 }
-
-let usuariovip1 = new UsuarioVIP("Laura","laura@gmail.com","Gold");
-
-console.log(usuariovip1.saludo());
-console.log(usuariovip1.resumen());
-console.log(usuariovip1.desactivar());
-console.log(usuariovip1.resumen());
-console.log(usuariovip1.beneficios());
+module.exports = { Usuario, UsuarioVIP };
